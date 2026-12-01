@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NU 교환학생 가이드</title>
+<meta name="description" content="Northwest University 교환학생 생활 정보, 한곳에서. 비자·교통·은행·통신·학교생활·여행·선배 후기.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE: 공공 원스톱 안내 포털 (lip.center 스타일) — 크고 굵은 제목, 넓은 여백, 각진 카드
+   IDEA: 커클랜드·시애틀 생활 정보 센터
+   PICTURE: 직접 찍은 시애틀·캠퍼스 사진 풀스크린 슬라이드
+   COLOUR and TYPE: 짙은 청록 #135f84 + 하늘·모래·라벤더·딥틸 원형 바로가기 / Pretendard
+   LAYOUT: 투명 헤더 → 풀스크린 히어로 → 숫자·검색·원형 4개 → 01~04 섹션 → 긴급 연락처 → 푸터 */
+@font-face{font-family:"PretendardSub";font-weight:45 920;font-style:normal;font-display:swap;src:url(assets/pretendard-subset.woff2) format("woff2")}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;
+--bg:#ffffff;--soft:#f3f8fb;--card:#ffffff;--paper:#fbfaf7;
+--ink:#26313d;--sub:#5f6b77;--mute:#98a2ac;--line:#e3eaef;
+--brand:#2f74a8;--brand2:#3b8ccc;--tagbg:#e8f2fa;--hdbg:rgba(255,255,255,.94);
+--sky:#bfe1f2;--sand:#f7dcb4;--lav:#d9d6f2;--deep:#c3e8da;--imp:#d9534f;--tip:#c98a2e;--ok:#3a9a68}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable","Pretendard","PretendardSub",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+a{color:inherit}button,input{font:inherit;color:inherit;letter-spacing:inherit}
+.wrap{max-width:1450px;margin:0 auto;padding-inline:max(5vw,20px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brand);color:#fff;padding:8px 14px;z-index:90}.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+/* 헤더 */
+.hd{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--hdbg);border-bottom:1px solid var(--line);transition:background .25s,border-color .25s}
+.hd.over{background:transparent;border-color:transparent}
+.hd .wrap{display:flex;align-items:center;gap:24px;height:96px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.seal{width:44px;height:44px;border-radius:50%;border:2px solid var(--brand);display:grid;place-items:center;color:var(--brand);font-weight:800;font-size:15px;letter-spacing:-.04em}
+
+.logo b{display:block;font-size:20px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+.logo small{display:block;font-size:13.5px;color:var(--mute);font-weight:600;line-height:1.3}
+
+.nav{display:flex;gap:4px 18px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:600;font-size:17px;color:var(--sub);padding:6px 0}
+.hd.over .nav a{color:var(--ink)}
+.nav a:hover,.nav a[aria-current=page]{color:var(--brand2)}
+
+.lang{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:4px;min-height:48px;padding:0 16px;cursor:pointer;font-weight:700;font-size:16px;flex:none;color:var(--ink)}
+.hd.over .lang{background:rgba(255,255,255,.7)}
+.lang svg{width:20px;height:20px}
+.burger{display:none;width:48px;height:48px;border:1px solid var(--line);background:var(--soft);border-radius:4px;cursor:pointer;flex:none}
+.hd.over .burger{background:rgba(255,255,255,.7)}
+.burger i,.burger i::before,.burger i::after{display:block;width:22px;height:2px;background:currentColor;margin:auto;position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0}.burger i::before{top:-7px}.burger i::after{top:7px}
+.drawer{display:none;background:var(--hdbg);color:var(--ink);border-top:1px solid var(--line);padding:6px 0 18px}
+.drawer.open{display:block}
+.drawer a{display:block;text-decoration:none;padding:13px 0;font-weight:600;border-bottom:1px solid var(--line)}
+.drawer .g{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.drawer .g a{font-weight:500;color:var(--sub)}
+.spacer{height:96px}
+/* 히어로 */
+.hero{position:relative;background:#fff;color:var(--ink)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;min-height:max(640px,100svh);display:flex;align-items:center;overflow:hidden}
+.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
+@media(max-width:700px){.slide>img{object-position:var(--mpos,var(--pos))}}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.93) 0%,rgba(255,255,255,.78) 40%,rgba(255,255,255,.15) 78%),linear-gradient(0deg,rgba(255,255,255,.85),transparent 30%)}
+.slide .wrap{position:relative;z-index:1;width:100%;padding-top:60px}
+.eyebrow{display:block;color:var(--brand);font-size:15px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px}
+.slide h1,.slide h2{font-size:clamp(44px,6.4vw,92px);line-height:1.08;margin:0 0 30px;font-weight:800;letter-spacing:-.045em;max-width:12em;text-wrap:balance}
+.slide p{max-width:36em;margin:0 0 40px;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:var(--sub)}
+.tlink{display:inline-flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:19px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.tlink:hover{color:var(--brand);border-color:var(--brand)}
+.tlink+.tlink{margin-left:34px}
+.dots{position:absolute;z-index:2;left:0;right:0;bottom:70px}
+.dots .wrap{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:22px}
+.dot{width:15px;height:9px;border-radius:9px;border:0;background:#c9d6df;cursor:pointer;padding:0;transition:width .3s}
+.dot[aria-current=true]{width:32px;background:var(--brand)}
+.dots .pz{margin-left:18px;background:none;border:0;color:var(--sub);cursor:pointer;font-size:14px;font-weight:600}
+/* 통계·검색·원 */
+.hub{background:linear-gradient(180deg,#f3f8fb,#f8f6fc);padding:clamp(56px,7vw,96px) 0;text-align:center}
+.hub h2{font-size:clamp(24px,2.4vw,32px);margin:0 0 34px;font-weight:700;letter-spacing:-.03em}
+.stats{display:flex;justify-content:center;margin-bottom:56px}
+.stats div{padding:0 clamp(28px,6vw,84px)}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:clamp(56px,6vw,84px);font-weight:400;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:18px;font-weight:600;color:var(--sub)}
+.sbox{max-width:850px;margin:0 auto;position:relative}
+.sbox input{width:100%;font-size:clamp(17px,1.6vw,21px);border:1px solid var(--line);background:var(--card);border-radius:3px;padding:0 70px 0 24px;min-height:78px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.sbox input:focus{outline:2px solid var(--brand2);outline-offset:-2px}
+.sbox button{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:52px;height:52px;border:0;background:none;cursor:pointer;color:var(--ink)}
+.results{max-width:850px;margin:0 auto;text-align:left;display:none;background:var(--card);border:1px solid var(--line);border-top:0}
+.results.show{display:block}
+.results button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 24px;cursor:pointer}
+.results button:hover{color:var(--brand2)}
+.results small{color:var(--mute);white-space:nowrap}
+.circles{display:flex;justify-content:center;margin-top:60px;flex-wrap:wrap}
+.circle{width:clamp(200px,15.5vw,226px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;color:var(--ink);text-decoration:none;margin-inline:-6px;mix-blend-mode:multiply;transition:transform .2s}
+.circle:hover{transform:translateY(-6px)}
+.circle small{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;color:var(--brand)}
+.circle b{font-size:16.5px;line-height:1.4;font-weight:700;letter-spacing:-.02em}
+/* 섹션 */
+.sec{padding-block:clamp(70px,8vw,130px)}
+.sec.soft{background:var(--soft)}
+.sec.peach{background:#fdf7ef}
+.sec.lav{background:#f6f5fc}
+.label{display:flex;align-items:center;gap:18px;font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--mute);text-transform:uppercase;margin-bottom:16px}
+.label b{color:var(--brand);letter-spacing:.2em}
+.label i{width:36px;height:1px;background:var(--line)}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-bottom:clamp(40px,5vw,76px)}
+.shead h2{font-size:clamp(40px,4.4vw,62px);line-height:1.1;margin:0;font-weight:700;letter-spacing:-.04em}
+.sside{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:26px}
+.sside p{margin:0;color:var(--sub);max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 30px;border-radius:3px;font-weight:700;font-size:18px;text-decoration:none;border:1px solid transparent;cursor:pointer;background:var(--brand);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.btn.sm{min-height:48px;font-size:16px;padding:0 22px}
+.btn.line{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.sand{background:#c99a3c}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.cardL{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:clamp(28px,3vw,42px) clamp(26px,3vw,40px) 34px;min-height:300px;transition:border-color .2s,box-shadow .2s}
+.cardL:hover{border-color:var(--brand2);box-shadow:0 14px 34px rgba(19,95,132,.08)}
+.cardL h3{margin:0 0 30px;font-size:clamp(26px,2.2vw,32px);font-weight:600;letter-spacing:-.035em;line-height:1.2}
+.cardL p{margin:0;color:var(--sub);font-size:clamp(17px,1.35vw,20px);line-height:1.85}
+.cardL .arr{margin-top:auto;padding-top:30px;display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:15px}
+.arr svg{width:30px;height:30px;stroke:var(--ink);stroke-width:2;fill:none}
+.cardL:hover .arr svg{stroke:var(--brand2);transform:translateX(4px);transition:transform .2s}
+/* 시기 */
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:32px 30px;text-decoration:none;display:flex;flex-direction:column;gap:6px;position:relative;min-height:250px}
+.stage:hover{border-color:var(--brand2)}
+.stage .n{font-size:15px;font-weight:700;color:var(--brand);letter-spacing:.1em}
+.stage h3{margin:10px 0 0;font-size:28px;font-weight:600;letter-spacing:-.035em}
+.stage p{margin:0;color:var(--sub)}
+.stage .bar{height:4px;background:var(--soft);margin-top:auto}.stage .bar i{display:block;height:100%;background:var(--brand)}
+.stage small{color:var(--mute);font-size:14.5px;margin-top:10px}
+.stage.now{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.nowTag{position:absolute;top:30px;right:28px;font-size:13px;font-weight:700;color:#fff;background:var(--brand);padding:2px 10px;border-radius:2px}
+.dates{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center;font-size:16px;color:var(--sub);font-weight:600}
+.dates input{font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:3px;padding:8px 12px;min-height:48px;margin-left:8px;font-weight:500}
+.dday{font-weight:800;color:var(--brand)}
+/* 후기 */
+.rvGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:36px 34px;display:flex;flex-direction:column;gap:14px;min-height:230px}
+.rv .qq{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.3}
+.rv p{margin:0;color:var(--sub);line-height:1.8}
+.rv .meta{font-size:14.5px;color:var(--mute);margin-top:auto}
+.rvCta{display:flex;justify-content:space-between;align-items:center;gap:16px 30px;flex-wrap:wrap;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:28px 4px;margin-bottom:30px}
+.rvCta b{font-size:22px;letter-spacing:-.03em}.rvCta p{margin:4px 0 0;color:var(--sub)}
+.tpl{display:none;flex-basis:100%;background:var(--soft);border-radius:3px;padding:20px;white-space:pre-wrap;font-size:16px}
+.tpl.show{display:block}
+/* FAQ */
+.faq{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:34px 8px;display:grid;grid-template-columns:70px minmax(0,1fr) 40px;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary .fn{font-size:18px;font-weight:700;color:var(--mute)}
+summary .fq{font-size:clamp(20px,2vw,27px);font-weight:600;letter-spacing:-.035em;line-height:1.35}
+summary .pl{width:22px;height:22px;position:relative;justify-self:end}
+summary .pl::before,summary .pl::after{content:"";position:absolute;background:var(--mute);left:0;right:0;top:50%;height:1.5px}
+summary .pl::after{transform:rotate(90deg);transition:transform .2s}
+details[open] summary .pl::after{transform:rotate(0)}
+details .ans{padding:0 50px 34px 88px;color:var(--sub);font-size:18px;line-height:1.85}
+details .ans a{color:var(--brand2);font-weight:700;text-decoration:none;white-space:nowrap}
+/* 긴급 */
+.emg{background:#fdf6f4;border-top:1px solid var(--line)}
+.emg .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 50px;align-items:center;padding-block:44px}
+.emg h2{margin:0;font-size:24px;font-weight:700;letter-spacing:-.03em}
+.calls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.call{background:#fff;display:flex;flex-direction:column;justify-content:center;gap:4px;text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:18px 22px;min-height:96px}
+.call:hover{border-color:var(--brand2)}
+.call b{flex:none;font-size:26px;font-weight:800;color:var(--imp);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.call.b b{color:var(--brand);font-size:20px}
+.call span{font-size:15px;color:var(--sub);line-height:1.4}
+/* 하위 페이지 */
+.phead{padding-block:40px 70px}
+.crumb{font-size:16px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:50px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--brand2)}.crumb [aria-current]{color:var(--ink);font-weight:600}
+.ptitle{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px 60px;align-items:start}
+.ptitle h1{font-size:clamp(48px,6.2vw,92px);margin:0;font-weight:800;letter-spacing:-.05em;line-height:1.05}
+.ptitle p{margin:8px 0 0;color:var(--sub);font-size:clamp(17px,1.4vw,19px);line-height:1.75}
+.filters{background:var(--soft);border-radius:4px;padding:clamp(24px,3vw,42px);display:grid;gap:28px}
+.fl{display:block;font-size:16px;font-weight:700;color:var(--sub);margin-bottom:12px}
+.fsearch{position:relative}
+.fsearch input{width:100%;font-size:19px;border:1px solid var(--line);background:var(--card);border-radius:3px;padding:0 60px 0 24px;min-height:74px}
+.fsearch svg{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:28px;height:28px;stroke:var(--brand2);fill:none;stroke-width:2}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:3px;padding:0 18px;min-height:52px;cursor:pointer;font-size:18px;font-weight:500;color:var(--sub);filter:brightness(.98)}
+:root .chip{background:light-dark(#efefec,#20262a)}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--tagbg);border-color:var(--brand);color:var(--brand);font-weight:700}
+.chip em{font-style:normal;font-size:14px;color:var(--mute);margin-left:6px}
+.count{display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;font-size:17px;color:var(--sub);margin:44px 0 22px}
+.count b{color:var(--brand2);font-weight:700}
+.count span:last-child{color:var(--mute);font-size:16px}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.item{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:clamp(28px,2.8vw,40px)}
+.item.done{opacity:.55}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.tag{font-size:16px;font-weight:600;border-radius:3px;padding:6px 16px;background:var(--tagbg);color:var(--brand)}
+.tag.imp{color:var(--imp);background:light-dark(#fbeceb,#3a2020)}
+.tag.ok{color:var(--ok);background:light-dark(#e9f4ed,#1a3024)}
+.tag.wait{color:var(--mute);background:var(--soft)}
+.item h3{margin:0 0 22px;font-size:clamp(24px,2vw,30px);font-weight:600;letter-spacing:-.035em;line-height:1.3}
+.item p{margin:0 0 20px;color:var(--sub);font-size:clamp(17px,1.3vw,19px);line-height:1.85}
+.dl{list-style:none;margin:0 0 10px;padding:0}
+.dl li{position:relative;padding-left:20px;color:var(--sub);font-size:17px;line-height:1.75}
+.dl li+li{margin-top:12px}
+.dl li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--brand2)}
+.item .ft{margin-top:auto;padding-top:26px;display:flex;justify-content:flex-end}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);border:1px dashed var(--line);padding:60px 16px}
+.block{margin-top:90px}
+.block h2{font-size:clamp(28px,2.6vw,36px);font-weight:700;margin:0 0 8px;letter-spacing:-.035em}
+.block .s{color:var(--mute);margin:0 0 26px;font-style:italic}
+table{width:100%;border-collapse:collapse;font-size:17px;background:var(--card)}
+th,td{text-align:left;padding:20px 22px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:16px;color:var(--sub);background:var(--soft)}
+thead tr{border-top:2px solid var(--ink)}
+td a{color:var(--brand2);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.warn{border-top:2px solid var(--ink)}
+.warn li{list-style:none;position:relative;padding:20px 8px 20px 34px;border-bottom:1px solid var(--line);color:var(--sub)}
+.warn li::before{content:"!";position:absolute;left:4px;top:21px;width:20px;height:20px;border-radius:50%;background:var(--imp);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.warn ul{margin:0;padding:0}
+.backs{display:flex;gap:12px;flex-wrap:wrap;margin-top:60px}
+.others{display:flex;gap:10px;flex-wrap:wrap}
+.others a{text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:12px 20px;font-weight:500;background:var(--card)}
+.others a:hover{border-color:var(--brand2);color:var(--brand2)}
+/* 체크리스트 */
+.ctabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin:34px 0 0}
+.ctab{border:0;border-right:1px solid var(--line);background:var(--card);padding:22px 20px;cursor:pointer;text-align:left}
+.ctab:last-child{border-right:0}
+.ctab b{display:block;font-size:20px;letter-spacing:-.03em}.ctab small{color:var(--mute);font-size:15px}
+.ctab[aria-selected=true]{background:var(--tagbg);color:var(--brand);box-shadow:inset 0 -3px 0 var(--brand)}
+.clist{border-top:2px solid var(--ink);margin-top:40px}
+.crow{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;align-items:center;gap:18px;padding:24px 6px;border-bottom:1px solid var(--line)}
+.cb{width:30px;height:30px;border-radius:3px;border:2px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;color:#fff;font-size:16px}
+.crow.done .cb{background:var(--brand);border-color:var(--brand)}
+.crow.done .ct{text-decoration:line-through;color:var(--mute)}
+.ct{font-size:20px;font-weight:600;letter-spacing:-.03em}
+.crow .tag{font-size:14px;padding:4px 12px}
+.det{background:none;border:0;color:var(--brand2);font-weight:700;cursor:pointer;padding:8px;white-space:nowrap;font-size:16px}
+/* 모달 */
+.scrim{position:fixed;inset:0;background:rgba(60,80,100,.35);z-index:60;display:none;align-items:center;justify-content:center;padding:40px 20px}
+.scrim.open{display:flex}
+.sheet{background:var(--paper);width:min(900px,100%);max-height:calc(100vh - 80px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.3);border-radius:2px}
+.shd{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:36px 40px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:1}
+.shd h3{margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:-.035em;line-height:1.3}
+.shd .en{margin:4px 0 0;color:var(--mute);font-size:16px}
+.x{width:58px;height:58px;border:2px solid var(--brand);border-radius:4px;background:none;cursor:pointer;flex:none;position:relative}
+.x::before,.x::after{content:"";position:absolute;left:18px;right:18px;top:50%;height:1.5px;background:var(--ink);transform:rotate(45deg)}.x::after{transform:rotate(-45deg)}
+.sbd{padding:34px 40px 40px}
+.sbd h4{font-size:clamp(24px,2.2vw,30px);margin:40px 0 20px;font-weight:700;letter-spacing:-.035em}
+.sbd h4:first-child{margin-top:0}
+.sbd .dl li{font-size:18px}
+.sbd .dl li::before{background:var(--sand)}
+.lk{display:grid;gap:10px}
+.lk a{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);padding:16px 20px;text-decoration:none;font-weight:600;border-radius:3px}
+.lk a:hover{border-color:var(--brand2);color:var(--brand2)}
+.lk small{color:var(--mute);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%;flex:none}
+.tipb{border-left:3px solid var(--tip);background:var(--card);padding:18px 22px;line-height:1.8}
+.tipb small{display:block;color:var(--tip);font-weight:700;font-size:14px;margin-bottom:6px}
+.info{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px 20px;font-size:18px}
+.info dt{color:var(--mute);font-weight:600}.info dd{margin:0}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:30px;border-top:1px solid var(--line)}
+/* 플로팅 */
+.fab{position:fixed;right:28px;bottom:28px;width:70px;height:70px;border-radius:50%;background:var(--brand2);color:#fff;display:grid;place-items:center;z-index:35;box-shadow:0 10px 26px rgba(19,95,132,.35);text-decoration:none}
+.fab svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.2}
+/* 푸터 */
+footer{background:#eef5f9;color:var(--sub);padding-block:70px 40px;font-size:16px}
+.fgrid{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:40px}
+footer h4{color:var(--ink);margin:0 0 18px;font-size:17px}
+footer a{text-decoration:none;color:var(--sub);display:block;padding:5px 0}footer a:hover{color:var(--brand)}
+.fbrand b{color:var(--ink);font-size:24px;font-weight:700;display:block;margin-bottom:10px;letter-spacing:-.03em}
+.fbrand p{margin:0 0 10px;max-width:36ch;color:var(--sub);line-height:1.75}
+.fbot{border-top:1px solid #d8e3ea;margin-top:50px;padding-top:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:14.5px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:3px;font-size:15px;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+@media(max-width:1200px){.nav{gap:4px 14px}.nav a{font-size:15.5px}.cards,.items,.rvGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.nav{display:none}.burger{display:block}.lang{margin-left:auto}.hd .wrap{gap:12px;height:80px}.spacer{height:80px}.ptitle{grid-template-columns:minmax(0,1fr)}.shead{grid-template-columns:minmax(0,1fr)}.sside{text-align:left;align-items:flex-start}.emg .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .cards,.items,.rvGrid{grid-template-columns:minmax(0,1fr);gap:18px}.cardL{min-height:0}.cardL h3{margin-bottom:14px}
+ .logo small{display:none}.logo b{font-size:17px}.seal{width:38px;height:38px;font-size:13px}.lang{padding:0 12px}
+ .stats div{padding:0 22px}.circle{width:46vw;max-width:190px;padding:18px;margin:-6px}.circle b{font-size:14px}.circle small{font-size:11.5px;margin-bottom:6px}
+ .slide{align-items:flex-end;padding-bottom:150px}.slide::after{background:linear-gradient(0deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.35) 100%)}.slide h1,.slide h2{font-size:clamp(38px,10vw,52px)}.dots{bottom:60px}
+ .tlink+.tlink{margin-left:0;margin-top:22px}.tlinks{display:flex;flex-direction:column;align-items:flex-start}
+ summary{grid-template-columns:44px minmax(0,1fr) 30px;padding:24px 4px}details .ans{padding:0 8px 24px 52px;font-size:16.5px}
+ .calls{grid-template-columns:minmax(0,1fr)}.stages{grid-template-columns:minmax(0,1fr)}.stage{min-height:0}
+ .ctabs{grid-template-columns:1fr 1fr}.ctab:nth-child(2){border-right:0}.ctab:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .crow{grid-template-columns:34px minmax(0,1fr) auto;gap:12px}.crow .tag{display:none}.ct{font-size:17px}
+ .scrim{padding:0;align-items:flex-end}.sheet{max-height:94vh}.shd{padding:24px 22px 20px}.sbd{padding:24px 22px 30px}.x{width:48px;height:48px}.x::before,.x::after{left:14px;right:14px}.info{grid-template-columns:96px minmax(0,1fr);font-size:16px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:14px}
+ .fgrid{grid-template-columns:minmax(0,1fr)}.fab{width:58px;height:58px;right:18px;bottom:18px}
+}
+/* 편집 모드 */
+body.editing{padding-bottom:110px}body.editing .fab{display:none}
+.edbar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:45;background:#fff;border:2px solid var(--brand2);box-shadow:0 14px 40px rgba(40,70,100,.2);border-radius:18px;padding:10px 12px 10px 20px;display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;width:max-content;max-width:calc(100vw - 20px)}
+.edbar b{color:var(--brand);font-size:16px}.edst{font-size:14px;color:var(--mute);margin-right:6px}
+.edbar .btn,.edtop .btn{min-height:42px;font-size:15px;padding:0 16px}
+.edtop{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px;padding:16px 18px;border:2px dashed var(--brand2);background:var(--tagbg);border-radius:6px}
+.edhint{font-size:14.5px;color:var(--sub)}
+.ef label{display:block;font-weight:700;font-size:15.5px;margin:20px 0 7px;color:var(--ink)}
+.ef .opt{font-weight:400;color:var(--mute);font-size:13.5px;margin-left:6px}
+.ef input,.ef textarea,.ef select{width:100%;font-size:16px;border:1px solid #cfdbe4;border-radius:6px;padding:11px 13px;background:#fff;color:var(--ink);font-family:inherit}
+.ef textarea{resize:vertical;line-height:1.65}
+.ef input:focus,.ef textarea:focus,.ef select:focus{outline:2px solid var(--brand2);outline-offset:0;border-color:var(--brand2)}
+.ef .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+.ef .chk{display:flex;align-items:center;gap:10px;font-weight:600}.ef .chk input{width:20px;height:20px}
+.ef .inl{display:flex;gap:10px}.ef .inl input{flex:1}
+.ef fieldset{border:1px solid var(--line);border-radius:8px;padding:6px 18px 18px;margin:0 0 16px;background:#fff}
+.ef legend{font-weight:800;color:var(--brand);padding:0 6px}
+.ef .acts{position:sticky;bottom:0;background:var(--paper);margin:30px -40px -40px;padding:18px 40px 22px;border-top:1px solid var(--line);box-shadow:0 -8px 20px rgba(40,70,100,.06)}
+body.editing .toast{bottom:auto;top:110px}
+.steps{margin:0;padding-left:22px;line-height:1.8}.steps li{margin-bottom:14px}
+@media(max-width:700px){.ef .row3{grid-template-columns:minmax(0,1fr)}.ef .acts{margin:30px -22px -30px;padding:14px 22px 18px}.edbar{border-radius:14px;padding:8px;left:8px;right:8px;transform:none;width:auto;gap:6px}.edbar b{width:100%;font-size:14.5px;padding-left:4px}.edst{display:none}.edbar .btn{flex:1 1 40%;min-height:38px;font-size:14px;padding:0 8px}body.editing .toast{top:90px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="hd" id="hd">
+ <div class="wrap">
+  <a class="logo" href="#home" aria-label="NU 교환학생 가이드 홈"><span class="seal">NU</span><span><b data-t="brand">NU 교환학생 가이드</b><small data-t="brandSub">one stop guide · Northwest University 교환학생</small></span></a>
+  <nav class="nav" id="nav" aria-label="주 메뉴"></nav>
+  <button class="lang" id="langBtn" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span id="langTxt">EN</span></button>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="메뉴 열기"><i></i></button>
+ </div>
+ <div class="drawer" id="drawer"><div class="wrap" id="drawerIn"></div></div>
+</header>
+
+<main id="main"></main>
+
+<section class="emg" aria-labelledby="emgT"><div class="wrap">
+ <h2 id="emgT" data-t="emg">긴급 연락처</h2>
+ <div class="calls">
+  <a class="call" href="tel:911"><b>911</b><span data-t="c911">경찰·화재·응급 (미국 전역)</span></a>
+  <a class="call b" href="tel:+14258228266"><b>425-822-8266</b><span data-t="cNu">Northwest University 대표 번호</span></a>
+  <a class="call b" href="tel:+82232100404"><b>+82-2-3210-0404</b><span data-t="cKr">외교부 영사콜센터 · 해외 사건·사고, 24시간</span></a>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="fgrid">
+  <div class="fbrand"><b>NU 교환학생 가이드</b><p data-t="fDesc">Northwest University(커클랜드) 교환학생을 위한 원스톱 생활 정보. 공식 링크와 선배 팁을 한곳에 모았습니다.</p><p>International Education · 5520 108th Ave NE, Kirkland, WA 98033<br>international@northwestu.edu</p></div>
+  <div><h4 data-t="fG">생활 가이드</h4><div id="fCats"></div></div>
+  <div><h4 data-t="fS">시기별 체크리스트</h4><div id="fStages"></div></div>
+  <div><h4 data-t="fM">더 보기</h4><a href="#reviews" data-t="nRv">선배 후기</a><a href="#faq" data-t="nFaq">자주 묻는 질문</a><a href="#feedback" data-t="nFb">피드백 보내기</a><a href="#edit" data-t="nEd">편집 모드</a></div>
+ </div>
+ <div class="fbot"><span data-t="fNote">© 2026 NU 교환학생 가이드 · 학생이 만든 비공식 안내입니다. 참고용이며, 정확한 기준은 NU 국제교육처와 해당 기관에 확인하세요.</span><span><span data-t="asof">내용 기준일</span> 2026-11-30</span></div>
+</div></footer>
+
+<a class="fab" href="#checklist" aria-label="시기별 체크리스트"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></a>
+<div class="scrim" id="scrim" aria-hidden="true"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dT"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="data.js"></script>
+<script>
+/* 화면을 그리는 코드예요. 내용 수정은 data.js에서 하세요. */
+{
+
+/* ───────── 유틸 ───────── */
+const $=s=>document.querySelector(s),main=$("#main");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get("nu-lang","ko"),done=new Set(store.get("nu-done",[]));
+const K=()=>lang==="ko",nm=o=>K()?o.ko:o.en;
+const cat=id=>C.find(c=>c.id===id),stg=id=>P.find(p=>p.id===id);
+const ARR='<svg viewBox="0 0 30 30"><path d="M5 15h19M17 8l7 7-7 7"/></svg>';
+const T={ko:{guide:"생활 가이드",check:"시기별 체크리스트",rv:"선배 후기",faq:"자주 묻는 질문",fb:"피드백",home:"홈",all:"전체",stage:"시기",kind:"분류",search:"검색",res:"결과",imp:"중요",view:"자세히 보기",ok:"확인",old:"다시 확인 필요",wait:"확인 대기",empty:"조건에 맞는 항목이 없어요.",who:"문의할 수 있는 곳",whoS:"공식 창구로 먼저 확인하세요",org:"기관",work:"주요 업무",contact:"연락처",careful:"이런 경우 주의하세요",back:"생활 가이드로",other:"다른 생활 가이드",items:n=>`항목 ${n}개`,
+  sum:"요약",links:"공식 링크",noOff:"공식 링크가 없는 일반 안내예요.",tip:"선배 팁",tipS:"예시 팁 · 실제 선배 팁으로 교체 예정 · 공식 확인 권장",noTip:"아직 선배 팁이 없어요. 이 항목을 겪어 봤다면 첫 팁을 남겨 주세요.",info:"정보",last:"최종 확인",mark:"완료로 표시",unmark:"완료 취소",close:"닫기",write:"팁 남기기",copy:"양식 복사",copied:"복사했어요",copyFail:"복사가 막혀 있어요. 직접 선택해 복사하세요.",dep:"출국일",ret:"귀국일",now:"지금",prog:(a,b)=>`${a}/${b} 완료`,dd:n=>n>0?`출국 D-${n}`:n===0?"오늘 출국!":`도착 ${-n}일째`,
+  tipTpl:d=>`[NU 가이드 팁 제출]\n항목: ${d.t}\n작성 기수: \n어디서/어떻게 했는지: \n헷갈렸던 점: \n확인한 날짜: `,rvTpl:"[NU 가이드 후기 제출]\n작성 기수(예: 2026 가을): \n관련 시기: \n분야(수업/기숙사/교통/여행 등): \n후기: \n가기 전에 알았으면 좋았을 것: ",
+  rvNone:"아직 등록된 후기가 없어요",rvNoneS:"NU에 다녀온 선배라면 첫 후기를 남겨 주세요. 작성 기수와 날짜가 함께 표시돼요.",rvBtn:"후기 양식 받기",rvWait:"후기 0개 · 첫 후기를 기다려요",rvNote:"개인 경험 · 공식 확인 권장",
+  prompts:[["수업 분위기는 어땠나요?","과제 양, 발표·토론 비중, 교수님과 소통하는 법"],["기숙사·커클랜드 생활","룸메이트, 장보기, 주말을 보내는 법"],["가기 전에 알았으면 좋았을 것","준비물, 서류, 돈, 마음가짐 무엇이든"]],findPh:"예: ORCA, 기숙사, I-20, 세금",findNone:"검색 결과가 없어요. 다른 단어로 찾아보세요."},
+ en:{guide:"Life Guide",check:"Checklist",rv:"Reviews",faq:"FAQ",fb:"Feedback",home:"Home",all:"All",stage:"Stage",kind:"Type",search:"Search",res:"Results",imp:"Important",view:"View details",ok:"Checked",old:"Re-check needed",wait:"Not yet checked",empty:"No items match.",who:"Where to ask",whoS:"Check with the official contact first",org:"Office",work:"Handles",contact:"Contact",careful:"Be careful in these cases",back:"Back to Life Guide",other:"Other topics",items:n=>`${n} items`,
+  sum:"Summary",links:"Official links",noOff:"General info — no official link.",tip:"Senior tip",tipS:"Sample tip · to be replaced · verify officially",noTip:"No senior tips yet.",info:"Info",last:"Last checked",mark:"Mark done",unmark:"Undo",close:"Close",write:"Add a tip",copy:"Copy",copied:"Copied",copyFail:"Copy blocked — select manually.",dep:"Departure",ret:"Return",now:"Now",prog:(a,b)=>`${a}/${b} done`,dd:n=>n>0?`D-${n} to departure`:n===0?"Flying today!":`Day ${-n} in the US`,
+  tipTpl:d=>`[NU guide tip]\nItem: ${d.en}\nCohort: \nWhat you did: \nWhat was confusing: \nDate: `,rvTpl:"[NU guide review]\nCohort: \nStage: \nTopic: \nReview: \nWhat I wish I'd known: ",
+  rvNone:"No reviews yet",rvNoneS:"Been to NU? Leave the first review.",rvBtn:"Get the template",rvWait:"0 reviews · be the first",rvNote:"Personal experience · verify officially",
+  prompts:[["What were classes like?","Workload, discussion, professors"],["Dorm and Kirkland life","Roommates, groceries, weekends"],["What I wish I'd known","Packing, papers, money, mindset"]],findPh:"e.g. ORCA, dorm, I-20, tax",findNone:"No results. Try another word."}};
+const u=()=>T[lang];
+const age=c=>{if(!c)return null;const[y,m]=c.split("-").map(Number),n=new Date();return(n.getFullYear()-y)*12+(n.getMonth()+1-m)};
+const vText=d=>{const a=age(d.chk);if(a===null)return u().wait;const l=d.chk.replace("-",".");return a>=CONFIG.staleMonths?`${u().old} · ${l}`:`${u().ok} ${l}`};
+const vCls=d=>{const a=age(d.chk);return a===null?"wait":a>=CONFIG.staleMonths?"imp":"ok"};
+const subNm=d=>d.sub?nm(SUB.find(s=>s.id===d.sub)):"";
+function autoStage(){const dep=store.get("nu-dep",""),ret=store.get("nu-ret","");if(!dep)return null;const t=new Date();t.setHours(0,0,0,0);
+ const n=Math.round((new Date(dep+"T00:00")-t)/864e5);if(n>0)return{p:"pre",n};if(n>-7)return{p:"arrival",n};
+ if(ret&&Math.round((new Date(ret+"T00:00")-t)/864e5)<=30)return{p:"return",n};return{p:"living",n}}
+const label=(n,en)=>`<div class="label"><b>${n}</b><i></i><span>${en}</span></div>`;
+
+/* ───────── 헤더·푸터 ───────── */
+function chrome(r){const U=u(),cur=x=>r===x||(x==="guide"&&cat(r))?' aria-current="page"':"";
+ $("#nav").innerHTML=`<a href="#guide"${cur("guide")}>${U.guide}</a><a href="#checklist"${cur("checklist")}>${U.check}</a><a href="#reviews"${cur("reviews")}>${U.rv}</a><a href="#faq"${cur("faq")}>${U.faq}</a><a href="#feedback"${cur("feedback")}>${U.fb}</a>`;
+ $("#drawerIn").innerHTML=`<a href="#guide">${U.guide}</a><div class="g">${C.map(c=>`<a href="#${c.id}">${nm(c)}</a>`).join("")}</div><a href="#checklist">${U.check}</a><a href="#reviews">${U.rv}</a><a href="#faq">${U.faq}</a><a href="#feedback">${U.fb}</a>`;
+ $("#fCats").innerHTML=C.map(c=>`<a href="#${c.id}">${nm(c)}</a>`).join("");
+ $("#fStages").innerHTML=P.map(p=>`<a href="#checklist" data-stage="${p.id}">${nm(p)}</a>`).join("");
+ $("#langTxt").textContent=K()?"EN":"KO";document.documentElement.lang=lang}
+function headerMode(){const h=$("#hd"),home=(location.hash.slice(1)||"home")==="home";h.classList.toggle("over",home&&window.scrollY<60&&!$("#drawer").classList.contains("open"))}
+
+/* ───────── 히어로 일러스트 (야경·호숫가·캠퍼스) ───────── */
+
+/* ───────── 홈 ───────── */
+let timer=null,paused=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function home(){const U=u(),ap=autoStage(),verified=D.filter(d=>d.chk&&age(d.chk)<CONFIG.staleMonths).length;
+ const S=K()?HERO.ko:HERO.en;
+ const circles=[["#guide","var(--sky)","LIFE GUIDE",K()?"비자·교통·은행 등 8개 분야 — 생활 가이드":"8 topics from visa to banking — Life Guide"],["#checklist","var(--sand)","CHECKLIST",K()?"출국 전부터 귀국 전까지 할 일 — 체크리스트":"What to do at each stage — Checklist"],["#reviews","var(--lav)","REVIEWS",K()?"먼저 다녀온 선배들의 경험 — 선배 후기":"Experience from seniors — Reviews"],["#faq","var(--deep)","FAQ",K()?"가장 많이 묻는 질문 — 자주 묻는 질문":"The most asked questions — FAQ"]];
+ main.innerHTML=`<section class="hero" aria-roledescription="carousel" aria-label="${K()?"주요 안내":"Highlights"}">
+  <div class="slides" id="slides" tabindex="0">${S.map((s,i)=>`<div class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} / ${S.length}"><img src="${PHOTO[s[0]][0]}" alt="" style="--pos:${PHOTO[s[0]][1]};--mpos:${PHOTO[s[0]][2]}" ${i?'loading="lazy"':''} decoding="async"><div class="wrap"><span class="eyebrow">${s[1]}</span>${i?`<h2>${s[2]}</h2>`:`<h1>${s[2]}</h1>`}<p>${s[3]}</p><div class="tlinks">${s[4].map(b=>`<a class="tlink" href="${b[0]}">${b[1]} <span aria-hidden="true">→</span></a>`).join("")}</div></div></div>`).join("")}</div>
+  <div class="dots"><div class="wrap">${S.map((s,i)=>`<button class="dot" aria-label="${i+1}" data-go="${i}"></button>`).join("")}<button class="pz" id="pz"></button></div></div></section>
+ <section class="hub"><div class="wrap"><h2>${K()?"교환학생 생활에 필요한 모든 것, 한곳에서":"Everything you need for exchange life, in one place"}</h2>
+  <div class="stats"><div><b>${D.length}</b><span>${K()?"정보 항목":"Items"}</span></div><div><b>${C.length+1}</b><span>${K()?"생활 분야":"Topics"}</span></div><div><b>${verified}</b><span>${K()?"공식 확인 완료":"Officially checked"}</span></div></div>
+  <form class="sbox" id="findF" role="search"><input id="findQ" type="search" placeholder="${U.findPh}" aria-label="${U.search}" autocomplete="off"><button type="submit" aria-label="${U.search}"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button></form>
+  <div class="results" id="findR"></div>
+  <div class="circles">${circles.map(c=>`<a class="circle" href="${c[0]}" style="background:${c[1]}"><small>${c[2]}</small><b>${c[3]}</b></a>`).join("")}</div></div></section>
+ <section class="sec"><div class="wrap">${label("01",K()?"LIFE GUIDE · 생활 가이드":"LIFE GUIDE")}
+  <div class="shead"><h2>${U.guide}</h2><div class="sside"><p>${K()?"교환학생에게 가장 자주 필요한 여덟 가지 분야예요.":"The eight topics you'll need most often."}</p><a class="btn" href="#guide">${K()?"생활 가이드 전체 보기":"See the full Life Guide"}</a></div></div>
+  ${guideCards()}</div></section>
+ <section class="sec soft"><div class="wrap">${label("02",K()?"CHECKLIST · 시기별 체크리스트":"CHECKLIST")}
+  <div class="shead"><h2>${K()?"지금 내 시기에 할 일":"What to do right now"}</h2><div class="sside"><p>${K()?"출국일을 넣으면 지금 시기를 알려 드려요. 체크한 항목은 이 기기에만 저장돼요.":"Enter your departure date to see your current stage."}</p>${dates()}</div></div>
+  <div class="stages">${P.map((p,i)=>{const it=D.filter(d=>d.p===p.id),k=it.filter(d=>done.has(d.id)).length,now=ap&&ap.p===p.id;
+   return `<a class="stage${now?" now":""}" href="#checklist" data-stage="${p.id}">${now?`<span class="nowTag">${U.now}</span>`:""}<span class="n">STEP 0${i+1}</span><h3>${nm(p)}</h3><p>${K()?p.d:p.dEn}</p><small>${U.prog(k,it.length)}</small><div class="bar"><i style="width:${it.length?k/it.length*100:0}%"></i></div></a>`}).join("")}</div></div></section>
+ <section class="sec"><div class="wrap">${label("03",K()?"REVIEWS · 선배 후기":"REVIEWS")}
+  <div class="shead"><h2>${U.rv}</h2><div class="sside"><p>${K()?"먼저 다녀온 선배들의 경험을 다음 기수로 이어 갑니다.":"Experience passed on to the next group."}</p><a class="btn line" href="#reviews">${K()?"후기 전체 보기":"All reviews"}</a></div></div>${reviewsBlock(3)}</div></section>
+ <section class="sec lav"><div class="wrap">${label("04","FAQ")}
+  <div class="shead"><h2>${U.faq}</h2><div class="sside"><p>${K()?"주제를 고르면 핵심만 바로 볼 수 있어요.":"Pick a topic to see the key points."}</p><a class="btn line" href="#faq">${K()?"전체 보기":"See all FAQs"}</a></div></div>${faqBlock()}</div></section>`;
+ carousel();bindDates();
+ $("#findF").addEventListener("submit",e=>{e.preventDefault();showFind($("#findQ").value)});
+ $("#findQ").addEventListener("input",e=>showFind(e.target.value))}
+function guideCards(){const U=u();return `<div class="cards">${C.map(c=>`<a class="cardL" href="#${c.id}"><h3>${nm(c)}</h3><p>${K()?c.d:c.dEn}</p><span class="arr"><span>${U.items(D.filter(d=>d.c===c.id).length)}</span>${ARR}</span></a>`).join("")}
+ <a class="cardL" href="#reviews"><h3>${U.rv}</h3><p>${K()?"수업, 기숙사, 커클랜드 생활 이야기":"Classes, dorms and Kirkland life"}</p><span class="arr"><span>${K()?`후기 ${REVIEWS.length}개`:`${REVIEWS.length} reviews`}</span>${ARR}</span></a></div>`}
+function showFind(q){const r=$("#findR"),s=q.trim().toLowerCase();if(!s){r.classList.remove("show");r.innerHTML="";return}
+ const hit=D.filter(d=>[d.t,d.en,d.se,...d.s,d.tip||"",nm(cat(d.c))].join(" ").toLowerCase().includes(s)).slice(0,8);
+ r.classList.add("show");r.innerHTML=hit.length?hit.map(d=>`<button data-open="${d.id}"><span>${esc(K()?d.t:d.en)}</span><small>${esc(nm(cat(d.c)))} · ${esc(nm(stg(d.p)))}</small></button>`).join(""):`<p style="color:var(--mute);margin:0;padding:16px 24px">${u().findNone}</p>`}
+function carousel(){const sc=$("#slides"),n=sc.children.length;let i=0;const ds=[...document.querySelectorAll(".dot")];
+ const mark=()=>ds.forEach((d,k)=>d.setAttribute("aria-current",k===i));mark();
+ const go=k=>{i=(k+n)%n;sc.scrollTo({left:sc.clientWidth*i,behavior:paused?"auto":"smooth"});mark()};
+ sc.addEventListener("scroll",()=>{const k=Math.round(sc.scrollLeft/sc.clientWidth);if(k!==i){i=k;mark()}},{passive:true});
+ ds.forEach(d=>d.onclick=()=>go(+d.dataset.go));
+ const pz=$("#pz"),setP=()=>pz.textContent=paused?(K()?"▶ 재생":"▶ Play"):(K()?"❚❚ 일시정지":"❚❚ Pause");setP();pz.onclick=()=>{paused=!paused;setP()};
+ sc.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(i+1);if(e.key==="ArrowLeft")go(i-1)});
+ clearInterval(timer);timer=setInterval(()=>{if(!paused&&document.contains(sc)&&!sc.matches(":hover"))go(i+1)},7000)}
+function dates(){const U=u(),ap=autoStage();return `<div class="dates"><label>${U.dep}<input type="date" class="dIn" data-k="dep" value="${esc(store.get("nu-dep",""))}"></label><label>${U.ret}<input type="date" class="dIn" data-k="ret" value="${esc(store.get("nu-ret",""))}"></label>${ap?`<span class="dday">${U.dd(ap.n)}</span>`:""}</div>`}
+function bindDates(){document.querySelectorAll(".dIn").forEach(el=>el.addEventListener("change",()=>{store.set("nu-"+el.dataset.k,el.value);const y=window.scrollY;route();window.scrollTo(0,y)}))}
+function reviewsBlock(max){const U=u();
+ const cta=`<div class="rvCta"><div><b>${REVIEWS.length?(K()?`후기 ${REVIEWS.length}개`:`${REVIEWS.length} reviews`):U.rvNone}</b><p>${U.rvNoneS}</p></div>${CONFIG.reviewFormUrl?`<a class="btn sm" href="${esc(CONFIG.reviewFormUrl)}" target="_blank" rel="noopener">${U.rvBtn} ↗</a>`:`<button class="btn sm" data-tpl="rv">${U.rvBtn}</button>`}<div class="tpl" id="tpl-rv">${esc(U.rvTpl)}<br><button class="btn sm line" data-copy="tpl-rv" style="margin-top:14px">${U.copy}</button></div></div>`;
+ const list=REVIEWS.slice(0,max||99).map((r,ri)=>`<div class="rv"><div class="tags" style="margin:0"><span class="tag">${esc(cat(r.cat)?nm(cat(r.cat)):"")}</span><span class="tag">${esc(stg(r.stage)?nm(stg(r.stage)):"")}</span></div><div class="qq">${esc(r.title)}</div><p>${esc(r.text)}</p><span class="meta">${esc(r.cohort)} · ${esc((r.date||"").replace("-","."))} · ${U.rvNote}</span>${EDIT?`<button class="btn sm line" data-ed="rv" data-i="${ri}" style="align-self:flex-start">✎ 수정</button>`:""}</div>`).join("");
+ const prompts=REVIEWS.length?"":U.prompts.map(([a,b])=>`<div class="rv"><div class="qq">${a}</div><p>${b}</p><span class="meta">${U.rvWait}</span></div>`).join("");
+ return (EDIT?`<div class="edtop"><button class="btn sm" data-ed="rv">＋ 후기 추가</button><span class="edhint">후기 카드의 '수정'을 누르면 고칠 수 있어요</span></div>`:"")+cta+`<div class="rvGrid">${list}${prompts}</div>`}
+function faqBlock(){return (EDIT?`<div class="edtop"><button class="btn sm" data-ed="faq">자주 묻는 질문 수정</button></div>`:"")+`<div class="faq">${FAQ.map((f,i)=>`<details><summary><span class="fn">${String(i+1).padStart(2,"0")}</span><span class="fq">${esc(K()||!FAQ_EN[i]?f[0]:FAQ_EN[i][0])}</span><span class="pl" aria-hidden="true"></span></summary><div class="ans">${esc(K()||!FAQ_EN[i]?f[1]:FAQ_EN[i][1])} ${cat(f[2])?`<a href="#${f[2]}">${esc(nm(cat(f[2])))} →</a>`:""}</div></details>`).join("")}</div>`}
+
+/* ───────── 분야 페이지 ───────── */
+const fs={stage:"all",sub:"all",q:""};
+function crumb(items){const U=u();return `<nav class="crumb" aria-label="breadcrumb"><a href="#home">${U.home}</a>${items.map((x,i)=>`<span>›</span>${i===items.length-1?`<span aria-current="page">${x[0]}</span>`:`<a href="${x[1]}">${x[0]}</a>`}`).join("")}</nav>`}
+function catPage(id){const c=cat(id),U=u();fs.stage="all";fs.sub="all";fs.q="";
+ main.innerHTML=`<div class="spacer"></div><div class="wrap phead">${crumb([[U.guide,"#guide"],[nm(c)]])}<div class="ptitle"><h1>${nm(c)}</h1><p>${K()?c.intro:c.introEn}</p></div></div>
+ <div class="wrap" style="padding-bottom:110px">
+  <div class="filters">
+   <div><label class="fl" for="fq">${U.search}</label><div class="fsearch"><input id="fq" type="search" placeholder="${K()?nm(c)+" 정보 검색":"Search "+nm(c)}"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></div></div>
+   <div><span class="fl">${U.stage}</span><div class="chips" id="fStage"></div></div>
+   ${c.subs?`<div><span class="fl">${U.kind}</span><div class="chips" id="fSub"></div></div>`:""}
+  </div>
+  <div class="count"><span>${U.res}: <b id="fCount">0</b></span><span>${K()?"문의 · ":"Inquiries · "}${K()?c.note:c.noteEn}</span></div>
+  <div class="items" id="fItems"></div>
+  <div class="block"><h2>${U.who}</h2><p class="s">${U.whoS}</p>
+   <table class="stack"><thead><tr><th>${U.org}</th><th>${U.work}</th><th>${U.contact}</th></tr></thead><tbody>${c.who.map(w=>`<tr><td data-l="${U.org}"><b>${esc(w[0])}</b></td><td data-l="${U.work}">${esc(w[1])}</td><td data-l="${U.contact}">${linkify(w[2])}</td></tr>`).join("")}</tbody></table></div>
+  <div class="block"><h2>${U.careful}</h2><div class="warn"><ul>${(K()?c.warn:c.warnEn).map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div></div>
+  <div class="backs"><a class="btn line" href="#guide">← ${U.back}</a><a class="btn line" href="#home">${U.home}</a></div>
+  <div class="block" style="margin-top:60px"><h2 style="font-size:24px;margin-bottom:20px">${U.other}</h2><div class="others">${C.filter(x=>x.id!==id).map(x=>`<a href="#${x.id}">${nm(x)}</a>`).join("")}<a href="#reviews">${U.rv}</a></div></div>
+ </div>`;
+ if(EDIT)$("#fItems").insertAdjacentHTML("beforebegin",`<div class="edtop"><button class="btn sm" data-ed="new" data-c="${c.id}">＋ 이 분야에 새 항목 추가</button><button class="btn sm line" data-ed="cat" data-c="${c.id}">소개·주의사항·문의처 수정</button><span class="edhint">카드의 '수정하기'를 누르면 그 항목을 고칠 수 있어요</span></div>`);
+ drawFilters(c);$("#fq").addEventListener("input",e=>{fs.q=e.target.value;drawItems(c)})}
+function linkify(s){return esc(s).replace(/([\w.-]+@[\w.-]+\.\w+)/g,'<a href="mailto:$1">$1</a>').replace(/\b(\d{3}-\d{3}-\d{4})\b/g,'<a href="tel:$1">$1</a>').replace(/(^|\s)((?:[\w-]+\.)+(?:gov|com|org|edu)(?:\/[\w/-]*)?)/g,(m,a,b)=>`${a}<a href="https://${b}" target="_blank" rel="noopener">${b}</a>`)}
+function drawFilters(c){const U=u(),base=D.filter(d=>d.c===c.id);
+ $("#fStage").innerHTML=[{id:"all",ko:U.all,en:U.all},...P].map(p=>`<button class="chip" aria-pressed="${fs.stage===p.id}" data-st="${p.id}">${nm(p)}<em>${p.id==="all"?base.length:base.filter(d=>d.p===p.id).length}</em></button>`).join("");
+ if(c.subs)$("#fSub").innerHTML=[{id:"all",ko:U.all,en:U.all},...SUB].map(s=>`<button class="chip" aria-pressed="${fs.sub===s.id}" data-sb="${s.id}">${nm(s)}<em>${s.id==="all"?base.length:base.filter(d=>d.sub===s.id).length}</em></button>`).join("");
+ $("#fStage").onclick=e=>{const b=e.target.closest("[data-st]");if(b){fs.stage=b.dataset.st;drawFilters(c)}};
+ if(c.subs)$("#fSub").onclick=e=>{const b=e.target.closest("[data-sb]");if(b){fs.sub=b.dataset.sb;drawFilters(c)}};
+ drawItems(c)}
+function drawItems(c){const s=fs.q.trim().toLowerCase();
+ const it=D.filter(d=>d.c===c.id&&(fs.stage==="all"||d.p===fs.stage)&&(fs.sub==="all"||d.sub===fs.sub)&&(!s||[d.t,d.en,d.se,...d.s,d.tip||""].join(" ").toLowerCase().includes(s)))
+  .sort((a,b)=>P.findIndex(p=>p.id===a.p)-P.findIndex(p=>p.id===b.p)||(b.key||0)-(a.key||0));
+ $("#fCount").textContent=it.length;$("#fItems").innerHTML=it.length?it.map(card).join(""):`<div class="empty">${u().empty}</div>`}
+function card(d){const U=u();return `<article class="item${done.has(d.id)?" done":""}"><div class="tags"><span class="tag">${esc(nm(stg(d.p)))}</span>${d.sub?`<span class="tag">${esc(subNm(d))}</span>`:""}${d.key?`<span class="tag imp">${U.imp}</span>`:""}</div>
+ <h3>${esc(K()?d.t:d.en)}</h3>${K()?`<ul class="dl">${d.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p>${esc(d.se)}</p>`}
+ <div class="ft"><button class="btn sm" data-open="${d.id}">${EDIT?"✎ 수정하기":U.view+" →"}</button></div></article>`}
+
+/* ───────── 생활 가이드·체크리스트·후기·FAQ·피드백 ───────── */
+function pageHead(title,desc,items){return `<div class="spacer"></div><div class="wrap phead">${crumb(items||[[title]])}<div class="ptitle"><h1>${title}</h1><p>${desc}</p></div></div>`}
+function guidePage(){main.innerHTML=pageHead(u().guide,K()?"필요한 분야를 골라 보세요. 항목마다 공식 링크, 선배 팁, 최종 확인 날짜가 함께 있어요.":"Pick a topic. Every item has official links, tips and a last-checked date.")+`<div class="wrap" style="padding-bottom:110px">${guideCards()}</div>`}
+let ckStage=null;
+function checkPage(){const U=u(),ap=autoStage();if(!ckStage)ckStage=ap?.p||"pre";
+ main.innerHTML=pageHead(U.check,K()?"시기를 고르고 할 일을 하나씩 체크하세요. 체크 기록은 이 기기의 브라우저에만 저장돼요.":"Pick a stage and tick things off. Saved in this browser only.")+`<div class="wrap" style="padding-bottom:110px">${dates()}
+  <div class="ctabs" role="tablist">${P.map(p=>{const it=D.filter(d=>d.p===p.id),k=it.filter(d=>done.has(d.id)).length;return `<button class="ctab" role="tab" aria-selected="${ckStage===p.id}" data-ck="${p.id}"><b>${nm(p)}${ap&&ap.p===p.id?` · ${U.now}`:""}</b><small>${U.prog(k,it.length)}</small></button>`}).join("")}</div>
+  <div class="clist">${D.filter(d=>d.p===ckStage).sort((a,b)=>(b.key||0)-(a.key||0)).map(d=>`<div class="crow${done.has(d.id)?" done":""}"><button class="cb" data-tg="${d.id}" aria-pressed="${done.has(d.id)}" aria-label="${esc(K()?d.t:d.en)}">${done.has(d.id)?"✓":""}</button><span class="ct">${esc(K()?d.t:d.en)}</span><span class="tag">${esc(nm(cat(d.c)))}</span><button class="det" data-open="${d.id}">${K()?"자세히":"Details"} →</button></div>`).join("")}</div></div>`;
+ bindDates();main.querySelector(".ctabs").onclick=e=>{const b=e.target.closest("[data-ck]");if(b){ckStage=b.dataset.ck;const y=window.scrollY;checkPage();window.scrollTo(0,y)}}}
+function reviewsPage(){main.innerHTML=pageHead(u().rv,K()?"시기와 상관없이 선배들의 경험을 모아요. 후기는 개인 경험이라 중요한 내용은 공식 정보로 확인하세요.":"Experiences from past students. Verify anything important.")+`<div class="wrap" style="padding-bottom:110px">${reviewsBlock()}</div>`}
+function faqPage(){main.innerHTML=pageHead(u().faq,K()?"가장 많이 묻는 질문과 짧은 답이에요. 자세한 내용은 연결된 분야에서 확인하세요.":"Short answers to common questions.")+`<div class="wrap" style="padding-bottom:110px">${faqBlock()}</div>`}
+function feedbackPage(){const em=CONFIG.feedbackEmail;main.innerHTML=pageHead(u().fb,K()?"틀린 정보, 바뀐 링크, 추가했으면 하는 항목을 알려 주세요.":"Tell us about wrong info, broken links or missing topics.")+
+ `<div class="wrap" style="padding-bottom:110px"><div class="rvCta"><div><b>${K()?"피드백 양식":"Feedback template"}</b><p>${em?esc(em):(K()?"아래 양식을 복사해 관리자에게 보내 주세요.":"Copy this and send it to the maintainer.")}</p></div><button class="btn sm" data-tpl="fb">${K()?"양식 보기":"Show template"}</button><div class="tpl" id="tpl-fb">${K()?"[NU 가이드 피드백]\n페이지/항목: \n어떤 점이 틀렸거나 바뀌었나요: \n근거 링크: ":"[NU guide feedback]\nPage/item: \nWhat's wrong or changed: \nSource link: "}<br><button class="btn sm line" data-copy="tpl-fb" style="margin-top:14px">${u().copy}</button></div></div></div>`}
+
+/* ───────── 상세 모달 ───────── */
+let openId=null,lastF=null;
+function openItem(id){if(EDIT)return editItem(id);const d=D.find(x=>x.id===id);if(!d)return;openId=id;lastF=document.activeElement;const U=u(),c=cat(d.c);
+ $("#sheet").innerHTML=`<div class="shd"><div><h3 id="dT">${esc(K()?d.t:d.en)}</h3><p class="en">${esc(K()?d.en:d.t)}</p></div><button class="x" id="cl" aria-label="${U.close}"></button></div>
+ <div class="sbd"><h4>${U.sum}</h4>${K()?`<ul class="dl">${d.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p>${esc(d.se)}</p>`}
+ <h4>${U.links}</h4>${d.o.length?`<div class="lk">${d.o.map(([n,h])=>`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(n)}<small>${esc(new URL(h).hostname.replace("www.",""))} ↗</small></a>`).join("")}</div>`:`<p style="color:var(--mute);margin:0">${U.noOff}</p>`}
+ <h4>${U.tip}</h4><div class="tipb">${d.tip?`<small>${d.tipBy?esc(d.tipBy)+(K()?" 작성 · 공식 확인 권장":" · verify officially"):U.tipS}</small>${esc(d.tip)}`:U.noTip}</div>
+ <h4>${U.info}</h4><dl class="info"><dt>${K()?"분야":"Topic"}</dt><dd>${esc(nm(c))}${d.sub?" · "+esc(subNm(d)):""}</dd><dt>${U.stage}</dt><dd>${esc(nm(stg(d.p)))}</dd><dt>${U.last}</dt><dd><span class="tag ${vCls(d)}" style="font-size:14px;padding:3px 10px">${vText(d)}</span></dd></dl>
+ <div class="acts"><button class="btn sm" id="tg">${done.has(id)?U.unmark:U.mark}</button>
+ ${CONFIG.tipFormUrl?`<a class="btn sm line" href="${esc(CONFIG.tipFormUrl)}" target="_blank" rel="noopener">${U.write} ↗</a>`:`<button class="btn sm line" data-tpl="tip">${U.write}</button>`}
+ <div class="tpl" id="tpl-tip">${esc(U.tipTpl(d))}<br><button class="btn sm line" data-copy="tpl-tip" style="margin-top:14px">${U.copy}</button></div></div></div>`;
+ $("#scrim").classList.add("open");$("#scrim").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("#cl").focus()}
+function closeItem(){$("#scrim").classList.remove("open");$("#scrim").setAttribute("aria-hidden","true");document.body.style.overflow="";openId=null;lastF?.focus?.()}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1600)}
+async function copy(id){const el=document.getElementById(id);const txt=[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("");try{await navigator.clipboard.writeText(txt);toast(u().copied)}catch(e){toast(u().copyFail)}}
+
+/* ───────── 편집 모드 ─────────
+   푸터의 '편집 모드' 링크(또는 주소 끝 #edit)로 켜요.
+   고친 내용은 이 기기 브라우저에 임시 저장되고, '저장 파일 만들기'로 data.js를 받아 GitHub에 올리면 사이트에 반영돼요. */
+let EDIT=store.get("nu-edit",false);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const ORIG=clone({D,REVIEWS,FAQ,FAQ_EN,HERO,C});
+function applyState(s){D.splice(0,D.length,...s.D);REVIEWS.splice(0,REVIEWS.length,...s.REVIEWS);FAQ.splice(0,FAQ.length,...s.FAQ);FAQ_EN.splice(0,FAQ_EN.length,...s.FAQ_EN);
+ HERO.ko=s.HERO.ko;HERO.en=s.HERO.en;s.C.forEach(x=>{const t=C.find(c=>c.id===x.id);if(t)Object.assign(t,x)});D.forEach((d,i)=>d.id="i"+i)}
+function loadDraft(){const dr=store.get("nu-draft",null);if(dr)try{applyState(dr)}catch(e){}}
+function saveDraft(){store.set("nu-draft",{D:D.map(({id,...r})=>r),REVIEWS,FAQ,FAQ_EN,HERO,C})}
+if(EDIT)loadDraft();
+const opt=(arr,v)=>arr.map(x=>`<option value="${x.id}"${x.id===v?" selected":""}>${esc(x.ko)}</option>`).join("");
+const lines=v=>v.split("\n").map(s=>s.trim()).filter(Boolean);
+const g=id=>$("#"+id).value.trim();
+function edOpen(title,body){lastF=document.activeElement;openId="__edit";
+ $("#sheet").innerHTML=`<div class="shd"><div><h3 id="dT">${title}</h3><p class="en">편집 모드 · 저장하면 이 기기에 임시 저장돼요</p></div><button class="x" id="cl" aria-label="닫기"></button></div>${body}`;
+ $("#scrim").classList.add("open");$("#scrim").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+ const c2=$("#cl2");if(c2)c2.onclick=closeItem;setTimeout(()=>$("#sheet").querySelector("input,textarea")?.focus(),30)}
+const acts=del=>`<div class="acts"><button class="btn sm" type="submit">저장</button>${del?`<button class="btn sm line" type="button" id="e_del">삭제</button>`:""}<button class="btn sm line" type="button" id="cl2">취소</button></div>`;
+function twoStep(btn,fn){btn.onclick=()=>{if(btn.dataset.sure)return fn();btn.dataset.sure=1;btn.textContent="한 번 더 누르면 삭제돼요";btn.style.color="var(--imp)";btn.style.borderColor="var(--imp)"}}
+function commit(msg){D.forEach((d,i)=>d.id="i"+i);saveDraft();closeItem();const y=window.scrollY;route();window.scrollTo(0,y);toast(msg+" · 이 기기에 임시 저장됨")}
+
+/* 항목 */
+function editItem(id,preset){const isNew=!id,d=isNew?{p:"pre",c:"visa",t:"",en:"",s:[],se:"",o:[],chk:null,...preset}:D.find(x=>x.id===id);if(!d)return;
+ edOpen(isNew?"새 항목 추가":"항목 수정",`<form class="sbd ef" id="edF">
+ <label for="e_t">제목</label><input id="e_t" value="${esc(d.t)}" required>
+ <label for="e_en">영어 제목<span class="opt">선택 · 비우면 한국어 제목을 써요</span></label><input id="e_en" value="${esc(d.en===d.t?"":d.en||"")}">
+ <div class="row3"><div><label for="e_p">시기</label><select id="e_p">${opt(P,d.p)}</select></div><div><label for="e_c">분야</label><select id="e_c">${opt(C,d.c)}</select></div><div><label for="e_sub">학교생활 세부</label><select id="e_sub"><option value="">없음</option>${opt(SUB,d.sub)}</select></div></div>
+ <label class="chk"><input type="checkbox" id="e_key"${d.key?" checked":""}>'중요' 표시 달기</label>
+ <label for="e_s">요약<span class="opt">한 줄에 하나씩 · 카드에 점(•) 목록으로 보여요</span></label><textarea id="e_s" rows="4">${esc((d.s||[]).join("\n"))}</textarea>
+ <label for="e_se">영어 요약<span class="opt">선택</span></label><textarea id="e_se" rows="2">${esc(d.se||"")}</textarea>
+ <label for="e_o">공식 링크<span class="opt">한 줄에 하나씩 · 이름 | https://주소</span></label><textarea id="e_o" rows="3" placeholder="NU Housing Options | https://www.northwestu.edu/international/housing">${esc((d.o||[]).map(x=>x[0]+" | "+x[1]).join("\n"))}</textarea>
+ <label for="e_tip">선배 팁<span class="opt">선택</span></label><textarea id="e_tip" rows="3">${esc(d.tip||"")}</textarea>
+ <label for="e_by">팁 작성자<span class="opt">예: 2026 가을 김OO · 비우면 '예시 팁'으로 표시돼요</span></label><input id="e_by" value="${esc(d.tipBy||"")}">
+ <label for="e_chk">최종 확인<span class="opt">공식 페이지를 마지막으로 확인한 달</span></label><div class="inl"><input type="month" id="e_chk" value="${esc(d.chk||"")}"><button type="button" class="btn sm line" id="e_now">이번 달로</button></div>
+ ${acts(!isNew)}</form>`);
+ $("#e_now").onclick=()=>{const n=new Date();$("#e_chk").value=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")};
+ if(!isNew)twoStep($("#e_del"),()=>{D.splice(D.indexOf(d),1);commit("항목을 삭제했어요")});
+ $("#edF").onsubmit=e=>{e.preventDefault();if(!g("e_t"))return $("#e_t").focus();
+  const bad=lines(g("e_o")).filter(l=>!/\|\s*https?:\/\//.test(l));if(bad.length){toast("링크는 '이름 | https://주소' 형식으로 써 주세요");return $("#e_o").focus()}
+  Object.assign(d,{t:g("e_t"),en:g("e_en")||g("e_t"),p:g("e_p"),c:g("e_c"),s:lines(g("e_s")),se:g("e_se")||lines(g("e_s"))[0]||"",o:lines(g("e_o")).map(l=>{const i=l.indexOf("|");return[l.slice(0,i).trim(),l.slice(i+1).trim()]}),chk:g("e_chk")||null});
+  if(g("e_sub")&&d.c==="campus")d.sub=g("e_sub");else delete d.sub;
+  if($("#e_key").checked)d.key=1;else delete d.key;
+  if(g("e_tip"))d.tip=g("e_tip");else delete d.tip;
+  if(g("e_by")&&d.tip)d.tipBy=g("e_by");else delete d.tipBy;
+  if(isNew)D.push(d);commit(isNew?"새 항목을 추가했어요":"저장했어요")}}
+
+/* 분야 소개·주의사항·문의처 */
+function editCat(c){edOpen(`${esc(c.ko)} — 소개·주의사항·문의처`,`<form class="sbd ef" id="edF">
+ <label for="e_d">생활 가이드 카드 설명</label><input id="e_d" value="${esc(c.d)}">
+ <label for="e_intro">분야 페이지 소개글</label><textarea id="e_intro" rows="3">${esc(c.intro)}</textarea>
+ <label for="e_note">결과 옆 문의 안내 한 줄</label><input id="e_note" value="${esc(c.note)}">
+ <label for="e_warn">이런 경우 주의하세요<span class="opt">한 줄에 하나씩</span></label><textarea id="e_warn" rows="5">${esc(c.warn.join("\n"))}</textarea>
+ <label for="e_who">문의할 수 있는 곳<span class="opt">한 줄에 하나씩 · 기관 | 주요 업무 | 연락처</span></label><textarea id="e_who" rows="4">${esc(c.who.map(w=>w.join(" | ")).join("\n"))}</textarea>
+ ${acts(false)}</form>`);
+ $("#edF").onsubmit=e=>{e.preventDefault();Object.assign(c,{d:g("e_d"),intro:g("e_intro"),note:g("e_note"),warn:lines(g("e_warn")),who:lines(g("e_who")).map(l=>{const x=l.split("|").map(s=>s.trim());return[x[0],x[1]||"",x[2]||""]})});commit("저장했어요")}}
+
+/* 선배 후기 */
+function editReview(i){const isNew=i==null,r=isNew?{cohort:"",stage:"living",cat:"campus",title:"",text:"",date:""}:REVIEWS[i];
+ edOpen(isNew?"후기 추가":"후기 수정",`<form class="sbd ef" id="edF">
+ <div class="row3"><div><label for="r_co">작성 기수</label><input id="r_co" value="${esc(r.cohort)}" placeholder="예: 2026 가을" required></div><div><label for="r_st">관련 시기</label><select id="r_st">${opt(P,r.stage)}</select></div><div><label for="r_ca">분야</label><select id="r_ca">${opt(C,r.cat)}</select></div></div>
+ <label for="r_ti">제목</label><input id="r_ti" value="${esc(r.title)}" placeholder="예: 수업 분위기" required>
+ <label for="r_tx">후기 내용</label><textarea id="r_tx" rows="6" required>${esc(r.text)}</textarea>
+ <label for="r_da">작성한 달</label><input type="month" id="r_da" value="${esc(r.date)}">
+ ${acts(!isNew)}</form>`);
+ if(!isNew)twoStep($("#e_del"),()=>{REVIEWS.splice(i,1);commit("후기를 삭제했어요")});
+ $("#edF").onsubmit=e=>{e.preventDefault();if(!g("r_co")||!g("r_ti")||!g("r_tx"))return toast("기수, 제목, 내용을 채워 주세요");
+  Object.assign(r,{cohort:g("r_co"),stage:g("r_st"),cat:g("r_ca"),title:g("r_ti"),text:g("r_tx"),date:g("r_da")});if(isNew)REVIEWS.unshift(r);commit("후기를 저장했어요")}}
+
+/* 자주 묻는 질문 */
+function editFaq(){const rows=FAQ.map(f=>[...f]);
+ edOpen("자주 묻는 질문 수정",`<form class="sbd ef" id="edF"><div id="fqRows"></div><button type="button" class="btn sm line" id="fqAdd">＋ 질문 추가</button>${acts(false)}</form>`);
+ const R=()=>{$("#fqRows").innerHTML=rows.map((f,i)=>`<fieldset><legend>질문 ${i+1}</legend><label>질문</label><input data-r="${i}" data-k="0" value="${esc(f[0])}"><label>답</label><textarea data-r="${i}" data-k="1" rows="3">${esc(f[1])}</textarea><label>'자세히' 링크로 연결할 분야</label><select data-r="${i}" data-k="2">${opt(C,f[2])}</select><button type="button" class="btn sm line" data-rm="${i}" style="margin-top:12px">이 질문 삭제</button></fieldset>`).join("")};R();
+ const upd=e=>{const t=e.target;if(t.dataset.r!==undefined)rows[t.dataset.r][t.dataset.k]=t.value};
+ $("#fqRows").oninput=upd;$("#fqRows").onchange=upd;
+ $("#fqRows").onclick=e=>{const b=e.target.closest("[data-rm]");if(b){rows.splice(+b.dataset.rm,1);R()}};
+ $("#fqAdd").onclick=()=>{rows.push(["","","visa"]);R();$("#fqRows").lastElementChild.querySelector("input").focus()};
+ $("#edF").onsubmit=e=>{e.preventDefault();FAQ.splice(0,FAQ.length,...rows.map(r=>r.map(x=>x.trim())).filter(r=>r[0]&&r[1]));commit("저장했어요")}}
+
+/* 첫 화면 슬라이드 글 */
+function editHero(){edOpen("첫 화면 슬라이드 글",`<form class="sbd ef" id="edF">${HERO.ko.map((s,i)=>`<fieldset><legend>슬라이드 ${i+1}</legend><label>영문 소제목</label><input data-h="${i}" data-k="1" value="${esc(s[1])}"><label>제목</label><input data-h="${i}" data-k="2" value="${esc(s[2])}"><label>설명</label><textarea data-h="${i}" data-k="3" rows="3">${esc(s[3])}</textarea></fieldset>`).join("")}${acts(false)}</form>`);
+ $("#edF").onsubmit=e=>{e.preventDefault();$("#edF").querySelectorAll("[data-h]").forEach(el=>{HERO.ko[el.dataset.h][el.dataset.k]=el.value.trim()});commit("저장했어요")}}
+
+/* 저장 파일 만들기 */
+function buildDataJs(){const j=v=>JSON.stringify(v),J=v=>JSON.stringify(v,null,1),n=new Date(),day=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;
+ return `/* NU 교환학생 가이드 — 내용 파일 (data.js)
+   사이트의 '편집 모드'에서 만든 파일이에요 (${day}).
+   GitHub 저장소에 이 파일을 그대로 올리면(Add file → Upload files) 사이트에 반영돼요. */
+
+const CONFIG=${j(CONFIG)};
+
+/* 선배 후기 */
+const REVIEWS=${J(REVIEWS)};
+
+/* 첫 화면 슬라이드 [사진 이름, 영문 소제목, 제목, 설명, 버튼들] */
+const HERO=${J(HERO)};
+
+/* 첫 화면 사진 [파일 경로, 컴퓨터에서 보일 위치, 휴대폰에서 보일 위치] */
+const PHOTO=${j(PHOTO)};
+
+/* 시기 */
+const P=${J(P)};
+
+/* 분야 */
+const C=${J(C)};
+
+const SUB=${j(SUB)};
+
+/* 공식 링크 모음 */
+const L=${J(L)};
+
+/* 항목 */
+const D=[
+${D.map(({id,...r})=>" "+j(r)).join(",\n")}
+];
+D.forEach((d,i)=>d.id="i"+i);
+
+/* 자주 묻는 질문 [질문, 답, 연결 분야] */
+const FAQ=${J(FAQ)};
+const FAQ_EN=${j(FAQ_EN)};
+`}
+function exportSheet(){const code=buildDataJs();
+ edOpen("저장 파일 만들기",`<div class="sbd ef"><ol class="steps">
+ <li><b>[data.js 내려받기]</b>를 눌러 파일을 받으세요.<br><span class="opt" style="margin:0">Claude 미리보기 화면에서는 내려받기가 막혀 있어요. 그럴 땐 [전체 복사]를 누르세요.</span></li>
+ <li>GitHub 저장소에서 <b>Add file → Upload files</b>를 누르고, 받은 <b>data.js</b>를 끌어다 놓은 뒤 <b>Commit changes</b>를 누르세요.<br><span class="opt" style="margin:0">복사했다면: 저장소의 data.js → 연필 아이콘 → 전체 선택(Ctrl+A) 후 붙여넣기 → Commit changes</span></li>
+ <li>1~2분 뒤 사이트를 새로고침하면 끝이에요. 반영된 걸 확인했으면 아래 막대의 [임시 저장 비우기]를 눌러 주세요.</li></ol>
+ <div class="acts" style="position:static"><button class="btn sm" id="ex_dl">data.js 내려받기</button><button class="btn sm line" id="ex_cp">전체 복사</button><button class="btn sm line" id="cl2">닫기</button></div>
+ <label for="ex_code">파일 내용 미리보기</label><textarea id="ex_code" rows="8" readonly style="font-family:ui-monospace,Menlo,monospace;font-size:13px">${esc(code)}</textarea></div>`);
+ $("#cl2").onclick=closeItem;
+ $("#ex_dl").onclick=()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));a.download="data.js";document.body.appendChild(a);a.click();a.remove();toast("내려받기를 시작했어요. 안 되면 전체 복사를 쓰세요")}catch(e){toast("내려받기가 막혀 있어요. 전체 복사를 쓰세요")}};
+ $("#ex_cp").onclick=async()=>{try{await navigator.clipboard.writeText(code);toast("전체 복사했어요")}catch(e){const t=$("#ex_code");t.focus();t.select();toast("복사가 막혀 있어요. 선택된 글을 Ctrl+C 하세요")}}}
+
+/* 아래 편집 막대 */
+function edBar(){let b=$("#edBar");document.body.classList.toggle("editing",EDIT);if(!EDIT){b?.remove();return}
+ if(!b){b=document.createElement("div");b.id="edBar";b.className="edbar";b.setAttribute("role","toolbar");b.setAttribute("aria-label","편집 모드");document.body.appendChild(b)}
+ const has=!!store.get("nu-draft",null);
+ b.innerHTML=`<b>✎ 편집 모드</b><span class="edst">${has?"임시 저장된 수정 있음":"아직 수정 없음"}</span><button class="btn sm line" data-ed="hero">첫 화면 글</button><button class="btn sm" data-ed="export">저장 파일 만들기</button><button class="btn sm line" data-ed="reset">임시 저장 비우기</button><button class="btn sm line" data-ed="exit">끝내기</button>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ed]");if(!b)return;const k=b.dataset.ed;
+ if(k==="new")editItem(null,{c:b.dataset.c});else if(k==="cat")editCat(cat(b.dataset.c));else if(k==="rv")editReview(b.dataset.i===undefined?null:+b.dataset.i);
+ else if(k==="faq")editFaq();else if(k==="hero")editHero();else if(k==="export")exportSheet();
+ else if(k==="reset"){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="한 번 더 누르면 비워져요";return}try{localStorage.removeItem("nu-draft")}catch(_){}applyState(clone(ORIG));route();toast("임시 저장을 비웠어요")}
+ else if(k==="exit"){EDIT=false;store.set("nu-edit",false);applyState(clone(ORIG));route();toast("편집 모드를 끝냈어요. 다시 켜면 이어서 고칠 수 있어요")}});
+
+/* ───────── 라우팅 ───────── */
+const EN={brand:"NU Exchange Guide",brandSub:"one stop guide · Northwest University exchange",emg:"Emergency contacts",c911:"Police · fire · medical (anywhere in the US)",cNu:"Northwest University main line",cKr:"Korean consular call center · overseas emergencies, 24 h",fDesc:"A one-stop living guide for exchange students at Northwest University (Kirkland, WA). Official links and senior tips in one place.",fG:"Life Guide",fS:"Checklist",fM:"More",nRv:"Reviews",nFaq:"FAQ",nFb:"Send feedback",nEd:"Edit mode",fNote:"© 2026 NU Exchange Guide · An unofficial, student-made guide for reference only. Confirm details with NU International Education and the relevant agency.",asof:"Content as of"};
+function route(){const h=location.hash.slice(1)||"home";
+ if(h==="edit"){EDIT=true;store.set("nu-edit",true);loadDraft();history.replaceState(null,"","#home");route();toast("편집 모드를 켰어요");return}chrome(h);$("#drawer").classList.remove("open");$("#burger").setAttribute("aria-expanded","false");
+ if(h!=="home")clearInterval(timer);
+ if(cat(h))catPage(h);else if(h==="guide")guidePage();else if(h==="checklist")checkPage();else if(h==="reviews")reviewsPage();else if(h==="faq")faqPage();else if(h==="feedback")feedbackPage();else home();
+ document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t;if(e.dataset.ko===undefined)e.dataset.ko=e.innerHTML;e.innerHTML=!K()&&EN[k]?EN[k]:e.dataset.ko});
+ headerMode();edBar()}
+document.addEventListener("click",e=>{
+ const o=e.target.closest("[data-open]");if(o){e.preventDefault();return openItem(o.dataset.open)}
+ const st=e.target.closest("[data-stage]");if(st)ckStage=st.dataset.stage;
+ const tp=e.target.closest("[data-tpl]");if(tp)document.getElementById("tpl-"+tp.dataset.tpl)?.classList.toggle("show");
+ const cp=e.target.closest("[data-copy]");if(cp)copy(cp.dataset.copy);
+ const tg=e.target.closest("[data-tg]");if(tg){const id=tg.dataset.tg;done.has(id)?done.delete(id):done.add(id);store.set("nu-done",[...done]);const y=window.scrollY;checkPage();window.scrollTo(0,y)}
+ const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash&&a.getAttribute("href")!=="#main"){route();window.scrollTo(0,0)}});
+$("#scrim").addEventListener("click",e=>{if(e.target.id==="scrim"||e.target.closest("#cl"))return closeItem();
+ if(e.target.id==="tg"){done.has(openId)?done.delete(openId):done.add(openId);store.set("nu-done",[...done]);const id=openId,h=location.hash.slice(1),y=window.scrollY;
+  if(h==="checklist")checkPage();else if(cat(h))drawItems(cat(h));window.scrollTo(0,y);openItem(id)}});
+document.addEventListener("keydown",e=>{if(!openId)return;if(e.key==="Escape")closeItem();
+ if(e.key==="Tab"){const f=[...$("#sheet").querySelectorAll("button,a")].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+$("#burger").addEventListener("click",()=>{const o=$("#drawer").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o);headerMode()});
+$("#langBtn").addEventListener("click",()=>{lang=K()?"en":"ko";store.set("nu-lang",lang);const y=window.scrollY;route();window.scrollTo(0,y)});
+window.addEventListener("scroll",headerMode,{passive:true});
+window.addEventListener("hashchange",()=>{if(location.hash==="#main")return;route();window.scrollTo(0,0)});
+route();
+}
+</script>
+</body>
+</html>
