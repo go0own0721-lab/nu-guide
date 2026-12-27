@@ -12,7 +12,7 @@
    PICTURE: 직접 찍은 시애틀·캠퍼스 사진 풀스크린 슬라이드
    COLOUR and TYPE: 짙은 청록 #135f84 + 하늘·모래·라벤더·딥틸 원형 바로가기 / Pretendard
    LAYOUT: 투명 헤더 → 풀스크린 히어로 → 숫자·검색·원형 4개 → 01~04 섹션 → 긴급 연락처 → 푸터 */
-@font-face{font-family:"PretendardSub";font-weight:45 920;font-style:normal;font-display:swap;src:url(assets/pretendard-subset.woff2) format("woff2")}
+@font-face{font-family:"PretendardSub";font-weight:45 920;font-style:normal;font-display:swap;src:url(pretendard-subset.woff2) format("woff2")}
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;
 --bg:#ffffff;--soft:#f3f8fb;--card:#ffffff;--paper:#fbfaf7;
 --ink:#26313d;--sub:#5f6b77;--mute:#98a2ac;--line:#e3eaef;
@@ -27,7 +27,7 @@ a{color:inherit}button,input{font:inherit;color:inherit;letter-spacing:inherit}
 :focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
 /* 헤더 */
 .hd{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--hdbg);border-bottom:1px solid var(--line);transition:background .25s,border-color .25s}
-.hd.over{background:transparent;border-color:transparent}
+.hd.over{background:rgba(255,255,255,.55);border-color:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .hd .wrap{display:flex;align-items:center;gap:24px;height:96px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
 .seal{width:44px;height:44px;border-radius:50%;border:2px solid var(--brand);display:grid;place-items:center;color:var(--brand);font-weight:800;font-size:15px;letter-spacing:-.04em}
@@ -59,19 +59,26 @@ a{color:inherit}button,input{font:inherit;color:inherit;letter-spacing:inherit}
 .slide{flex:0 0 100%;scroll-snap-align:start;position:relative;min-height:max(640px,100svh);display:flex;align-items:center;overflow:hidden}
 .slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
 @media(max-width:700px){.slide>img{object-position:var(--mpos,var(--pos))}}
-.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.93) 0%,rgba(255,255,255,.78) 40%,rgba(255,255,255,.15) 78%),linear-gradient(0deg,rgba(255,255,255,.85),transparent 30%)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,35,.42) 0%,rgba(10,20,35,.18) 45%,rgba(10,20,35,0) 70%),linear-gradient(0deg,rgba(10,20,35,.3),transparent 28%)}
+.cap{max-width:min(900px,100%);color:#fff}
+.slide .cap h1,.slide .cap h2{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.3)}
+.slide .cap p{color:#fff;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.3)}
+.cap .eyebrow{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.slide .cap .tlink{color:#fff;border-color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.cap .tlink:hover{color:#fff;border-color:#fff}
+
 .slide .wrap{position:relative;z-index:1;width:100%;padding-top:60px}
 .eyebrow{display:block;color:var(--brand);font-size:15px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px}
-.slide h1,.slide h2{font-size:clamp(44px,6.4vw,92px);line-height:1.08;margin:0 0 30px;font-weight:800;letter-spacing:-.045em;max-width:12em;text-wrap:balance}
+.slide h1,.slide h2{font-size:clamp(40px,5.4vw,80px);line-height:1.08;margin:0 0 30px;font-weight:800;letter-spacing:-.045em;max-width:12em;text-wrap:balance}
 .slide p{max-width:36em;margin:0 0 40px;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:var(--sub)}
 .tlink{display:inline-flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:19px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
 .tlink:hover{color:var(--brand);border-color:var(--brand)}
 .tlink+.tlink{margin-left:34px}
 .dots{position:absolute;z-index:2;left:0;right:0;bottom:70px}
-.dots .wrap{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:22px}
-.dot{width:15px;height:9px;border-radius:9px;border:0;background:#c9d6df;cursor:pointer;padding:0;transition:width .3s}
-.dot[aria-current=true]{width:32px;background:var(--brand)}
-.dots .pz{margin-left:18px;background:none;border:0;color:var(--sub);cursor:pointer;font-size:14px;font-weight:600}
+.dots .wrap{display:flex;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.45);padding-top:22px}
+.dot{width:15px;height:9px;border-radius:9px;border:0;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(30,50,70,.25);cursor:pointer;padding:0;transition:width .3s}
+.dot[aria-current=true]{width:32px;background:#fff;box-shadow:none}
+.dots .pz{margin-left:18px;background:rgba(255,255,255,.75);border-radius:999px;padding:4px 12px;border:0;color:var(--ink);cursor:pointer;font-size:14px;font-weight:600}
 /* 통계·검색·원 */
 .hub{background:linear-gradient(180deg,#f3f8fb,#f8f6fc);padding:clamp(56px,7vw,96px) 0;text-align:center}
 .hub h2{font-size:clamp(24px,2.4vw,32px);margin:0 0 34px;font-weight:700;letter-spacing:-.03em}
@@ -274,7 +281,7 @@ footer a{text-decoration:none;color:var(--sub);display:block;padding:5px 0}foote
  .cards,.items,.rvGrid{grid-template-columns:minmax(0,1fr);gap:18px}.cardL{min-height:0}.cardL h3{margin-bottom:14px}
  .logo small{display:none}.logo b{font-size:17px}.seal{width:38px;height:38px;font-size:13px}.lang{padding:0 12px}
  .stats div{padding:0 22px}.circle{width:46vw;max-width:190px;padding:18px;margin:-6px}.circle b{font-size:14px}.circle small{font-size:11.5px;margin-bottom:6px}
- .slide{align-items:flex-end;padding-bottom:150px}.slide::after{background:linear-gradient(0deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.35) 100%)}.slide h1,.slide h2{font-size:clamp(38px,10vw,52px)}.dots{bottom:60px}
+ .slide{align-items:flex-end;padding-bottom:150px}.slide::after{background:linear-gradient(0deg,rgba(10,20,35,.55) 0%,rgba(10,20,35,.25) 50%,rgba(10,20,35,.05) 100%)}.cap p{margin-bottom:22px}.slide h1,.slide h2{font-size:clamp(38px,10vw,52px)}.dots{bottom:60px}
  .tlink+.tlink{margin-left:0;margin-top:22px}.tlinks{display:flex;flex-direction:column;align-items:flex-start}
  summary{grid-template-columns:44px minmax(0,1fr) 30px;padding:24px 4px}details .ans{padding:0 8px 24px 52px;font-size:16.5px}
  .calls{grid-template-columns:minmax(0,1fr)}.stages{grid-template-columns:minmax(0,1fr)}.stage{min-height:0}
@@ -303,6 +310,7 @@ body.editing{padding-bottom:110px}body.editing .fab{display:none}
 .ef legend{font-weight:800;color:var(--brand);padding:0 6px}
 .ef .acts{position:sticky;bottom:0;background:var(--paper);margin:30px -40px -40px;padding:18px 40px 22px;border-top:1px solid var(--line);box-shadow:0 -8px 20px rgba(40,70,100,.06)}
 body.editing .toast{bottom:auto;top:110px}
+.emenu{display:flex;flex-wrap:wrap;gap:8px}.emenu .btn{min-height:46px}.emenu em{font-style:normal;color:var(--mute);font-size:13px;margin-left:6px}
 .steps{margin:0;padding-left:22px;line-height:1.8}.steps li{margin-bottom:14px}
 @media(max-width:700px){.ef .row3{grid-template-columns:minmax(0,1fr)}.ef .acts{margin:30px -22px -30px;padding:14px 22px 18px}.edbar{border-radius:14px;padding:8px;left:8px;right:8px;transform:none;width:auto;gap:6px}.edbar b{width:100%;font-size:14.5px;padding-left:4px}.edst{display:none}.edbar .btn{flex:1 1 40%;min-height:38px;font-size:14px;padding:0 8px}body.editing .toast{top:90px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -394,7 +402,7 @@ function home(){const U=u(),ap=autoStage(),verified=D.filter(d=>d.chk&&age(d.chk
  const S=K()?HERO.ko:HERO.en;
  const circles=[["#guide","var(--sky)","LIFE GUIDE",K()?"비자·교통·은행 등 8개 분야 — 생활 가이드":"8 topics from visa to banking — Life Guide"],["#checklist","var(--sand)","CHECKLIST",K()?"출국 전부터 귀국 전까지 할 일 — 체크리스트":"What to do at each stage — Checklist"],["#reviews","var(--lav)","REVIEWS",K()?"먼저 다녀온 선배들의 경험 — 선배 후기":"Experience from seniors — Reviews"],["#faq","var(--deep)","FAQ",K()?"가장 많이 묻는 질문 — 자주 묻는 질문":"The most asked questions — FAQ"]];
  main.innerHTML=`<section class="hero" aria-roledescription="carousel" aria-label="${K()?"주요 안내":"Highlights"}">
-  <div class="slides" id="slides" tabindex="0">${S.map((s,i)=>`<div class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} / ${S.length}"><img src="${PHOTO[s[0]][0]}" alt="" style="--pos:${PHOTO[s[0]][1]};--mpos:${PHOTO[s[0]][2]}" ${i?'loading="lazy"':''} decoding="async"><div class="wrap"><span class="eyebrow">${s[1]}</span>${i?`<h2>${s[2]}</h2>`:`<h1>${s[2]}</h1>`}<p>${s[3]}</p><div class="tlinks">${s[4].map(b=>`<a class="tlink" href="${b[0]}">${b[1]} <span aria-hidden="true">→</span></a>`).join("")}</div></div></div>`).join("")}</div>
+  <div class="slides" id="slides" tabindex="0">${S.map((s,i)=>`<div class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} / ${S.length}"><img src="${PHOTO[s[0]][0]}" data-alt="${/^assets\//.test(PHOTO[s[0]][0])?PHOTO[s[0]][0].replace(/^assets\//,""):"assets/"+PHOTO[s[0]][0]}" alt="" style="--pos:${PHOTO[s[0]][1]};--mpos:${PHOTO[s[0]][2]}" ${i?'loading="lazy"':''} decoding="async"><div class="wrap"><div class="cap"><span class="eyebrow">${s[1]}</span>${i?`<h2>${s[2]}</h2>`:`<h1>${s[2]}</h1>`}<p>${s[3]}</p><div class="tlinks">${s[4].map(b=>`<a class="tlink" href="${b[0]}">${b[1]} <span aria-hidden="true">→</span></a>`).join("")}</div></div></div></div>`).join("")}</div>
   <div class="dots"><div class="wrap">${S.map((s,i)=>`<button class="dot" aria-label="${i+1}" data-go="${i}"></button>`).join("")}<button class="pz" id="pz"></button></div></div></section>
  <section class="hub"><div class="wrap"><h2>${K()?"교환학생 생활에 필요한 모든 것, 한곳에서":"Everything you need for exchange life, in one place"}</h2>
   <div class="stats"><div><b>${D.length}</b><span>${K()?"정보 항목":"Items"}</span></div><div><b>${C.length+1}</b><span>${K()?"생활 분야":"Topics"}</span></div><div><b>${verified}</b><span>${K()?"공식 확인 완료":"Officially checked"}</span></div></div>
@@ -420,7 +428,8 @@ function guideCards(){const U=u();return `<div class="cards">${C.map(c=>`<a clas
 function showFind(q){const r=$("#findR"),s=q.trim().toLowerCase();if(!s){r.classList.remove("show");r.innerHTML="";return}
  const hit=D.filter(d=>[d.t,d.en,d.se,...d.s,d.tip||"",nm(cat(d.c))].join(" ").toLowerCase().includes(s)).slice(0,8);
  r.classList.add("show");r.innerHTML=hit.length?hit.map(d=>`<button data-open="${d.id}"><span>${esc(K()?d.t:d.en)}</span><small>${esc(nm(cat(d.c)))} · ${esc(nm(stg(d.p)))}</small></button>`).join(""):`<p style="color:var(--mute);margin:0;padding:16px 24px">${u().findNone}</p>`}
-function carousel(){const sc=$("#slides"),n=sc.children.length;let i=0;const ds=[...document.querySelectorAll(".dot")];
+function photoFallback(){document.querySelectorAll(".slide>img[data-alt]").forEach(im=>{const fix=()=>{if(im.dataset.tried)return;im.dataset.tried=1;im.src=im.dataset.alt};im.addEventListener("error",fix);if(im.complete&&!im.naturalWidth&&im.getAttribute("src"))fix()})}
+function carousel(){photoFallback();const sc=$("#slides"),n=sc.children.length;let i=0;const ds=[...document.querySelectorAll(".dot")];
  const mark=()=>ds.forEach((d,k)=>d.setAttribute("aria-current",k===i));mark();
  const go=k=>{i=(k+n)%n;sc.scrollTo({left:sc.clientWidth*i,behavior:paused?"auto":"smooth"});mark()};
  sc.addEventListener("scroll",()=>{const k=Math.round(sc.scrollLeft/sc.clientWidth);if(k!==i){i=k;mark()}},{passive:true});
@@ -513,7 +522,7 @@ function applyState(s){D.splice(0,D.length,...s.D);REVIEWS.splice(0,REVIEWS.leng
  HERO.ko=s.HERO.ko;HERO.en=s.HERO.en;s.C.forEach(x=>{const t=C.find(c=>c.id===x.id);if(t)Object.assign(t,x)});D.forEach((d,i)=>d.id="i"+i)}
 function loadDraft(){const dr=store.get("nu-draft",null);if(dr)try{applyState(dr)}catch(e){}}
 function saveDraft(){store.set("nu-draft",{D:D.map(({id,...r})=>r),REVIEWS,FAQ,FAQ_EN,HERO,C})}
-if(EDIT)loadDraft();
+loadDraft();
 const opt=(arr,v)=>arr.map(x=>`<option value="${x.id}"${x.id===v?" selected":""}>${esc(x.ko)}</option>`).join("");
 const lines=v=>v.split("\n").map(s=>s.trim()).filter(Boolean);
 const g=id=>$("#"+id).value.trim();
@@ -635,16 +644,29 @@ function exportSheet(){const code=buildDataJs();
  $("#ex_dl").onclick=()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));a.download="data.js";document.body.appendChild(a);a.click();a.remove();toast("내려받기를 시작했어요. 안 되면 전체 복사를 쓰세요")}catch(e){toast("내려받기가 막혀 있어요. 전체 복사를 쓰세요")}};
  $("#ex_cp").onclick=async()=>{try{await navigator.clipboard.writeText(code);toast("전체 복사했어요")}catch(e){const t=$("#ex_code");t.focus();t.select();toast("복사가 막혀 있어요. 선택된 글을 Ctrl+C 하세요")}}}
 
+
+/* 고칠 곳 고르기 */
+function editMenu(){const cnt=id=>D.filter(d=>d.c===id).length;
+ edOpen("무엇을 고칠까요?",`<div class="sbd ef">
+ <h4 style="margin-top:0">항목 (카드)</h4><p class="opt" style="margin:0 0 12px">분야를 고르면 그 페이지로 가요. 카드의 '✎ 수정하기'로 고치고, '＋ 새 항목 추가'로 넣어요. 선배 팁·최종 확인 날짜도 여기서 고쳐요.</p>
+ <div class="emenu">${C.map(c=>`<button class="btn sm line" data-ed="go" data-go="#${c.id}">${esc(c.ko)} <em>${cnt(c.id)}</em></button>`).join("")}</div>
+ <h4>그 밖의 내용</h4><div class="emenu">
+ <button class="btn sm line" data-ed="go" data-go="#reviews">선배 후기</button>
+ <button class="btn sm line" data-ed="faq">자주 묻는 질문</button>
+ <button class="btn sm line" data-ed="hero">첫 화면 슬라이드 글</button></div>
+ <p class="opt" style="margin:16px 0 0">분야 소개글·주의사항·문의처 표는 각 분야 페이지 위쪽의 '소개·주의사항·문의처 수정' 버튼으로 고쳐요.</p>
+ <div class="acts" style="position:static;margin:24px 0 0;padding:0;border:0;box-shadow:none"><button class="btn sm line" id="cl2">닫기</button></div></div>`);$("#cl2").onclick=closeItem}
 /* 아래 편집 막대 */
-function edBar(){let b=$("#edBar");document.body.classList.toggle("editing",EDIT);if(!EDIT){b?.remove();return}
+function edBar(){let b=$("#edBar");const has=!!store.get("nu-draft",null);document.body.classList.toggle("editing",EDIT||has);if(!EDIT&&!has){b?.remove();return}
  if(!b){b=document.createElement("div");b.id="edBar";b.className="edbar";b.setAttribute("role","toolbar");b.setAttribute("aria-label","편집 모드");document.body.appendChild(b)}
- const has=!!store.get("nu-draft",null);
- b.innerHTML=`<b>✎ 편집 모드</b><span class="edst">${has?"임시 저장된 수정 있음":"아직 수정 없음"}</span><button class="btn sm line" data-ed="hero">첫 화면 글</button><button class="btn sm" data-ed="export">저장 파일 만들기</button><button class="btn sm line" data-ed="reset">임시 저장 비우기</button><button class="btn sm line" data-ed="exit">끝내기</button>`}
+ if(!EDIT){b.innerHTML=`<b>✎ 이 브라우저에만 저장된 수정 내용이 보이는 중</b><span class="edst">아직 실제 사이트에는 반영 전이에요</span><button class="btn sm" data-ed="export">저장 파일 만들기</button><button class="btn sm line" data-ed="open">편집 모드 열기</button>`;return}
+ b.innerHTML=`<b>✎ 편집 모드</b><span class="edst">${has?"임시 저장된 수정 있음":"아직 수정 없음"}</span><button class="btn sm" data-ed="menu">✎ 고칠 곳 고르기</button><button class="btn sm line" data-ed="export">저장 파일 만들기</button><button class="btn sm line" data-ed="reset">임시 저장 비우기</button><button class="btn sm line" data-ed="exit">끝내기</button>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ed]");if(!b)return;const k=b.dataset.ed;
  if(k==="new")editItem(null,{c:b.dataset.c});else if(k==="cat")editCat(cat(b.dataset.c));else if(k==="rv")editReview(b.dataset.i===undefined?null:+b.dataset.i);
- else if(k==="faq")editFaq();else if(k==="hero")editHero();else if(k==="export")exportSheet();
+ else if(k==="faq")editFaq();else if(k==="hero")editHero();else if(k==="menu")editMenu();else if(k==="go"){closeItem();location.hash=b.dataset.go;if(location.hash==="#"+b.dataset.go.slice(1)){route();window.scrollTo(0,0)}}else if(k==="export")exportSheet();
  else if(k==="reset"){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="한 번 더 누르면 비워져요";return}try{localStorage.removeItem("nu-draft")}catch(_){}applyState(clone(ORIG));route();toast("임시 저장을 비웠어요")}
- else if(k==="exit"){EDIT=false;store.set("nu-edit",false);applyState(clone(ORIG));route();toast("편집 모드를 끝냈어요. 다시 켜면 이어서 고칠 수 있어요")}});
+ else if(k==="exit"){EDIT=false;store.set("nu-edit",false);route();toast("편집 모드를 끝냈어요. 고친 내용은 이 브라우저에 그대로 있어요")}
+ else if(k==="open"){EDIT=true;store.set("nu-edit",true);route();toast("편집 모드를 켰어요")}});
 
 /* ───────── 라우팅 ───────── */
 const EN={brand:"NU Exchange Guide",brandSub:"one stop guide · Northwest University exchange",emg:"Emergency contacts",c911:"Police · fire · medical (anywhere in the US)",cNu:"Northwest University main line",cKr:"Korean consular call center · overseas emergencies, 24 h",fDesc:"A one-stop living guide for exchange students at Northwest University (Kirkland, WA). Official links and senior tips in one place.",fG:"Life Guide",fS:"Checklist",fM:"More",nRv:"Reviews",nFaq:"FAQ",nFb:"Send feedback",nEd:"Edit mode",fNote:"© 2026 NU Exchange Guide · An unofficial, student-made guide for reference only. Confirm details with NU International Education and the relevant agency.",asof:"Content as of"};
